@@ -2,129 +2,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Algorithmic Trading Course</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
+<title>Algorithmic Trading Course</title>
+
+<style>
     body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: #0f172a;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+        margin: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px 0;
     }
 
     .container {
-      text-align: center;
-      background: #1e293b;
-      padding: 25px;
-      border-radius: 15px;
-      width: 90%;
-      max-width: 420px;
+        width: 90%;
+        max-width: 480px;
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        box-sizing: border-box;
     }
 
-    h2 { color: #38bdf8; }
+    h2 {
+        color: #38bdf8;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #cbd5e1;
+    }
+
+    select {
+        width: 100%;
+        padding: 14px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border: none;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 16px;
+    }
 
     .payment-section {
-      background: #0f172a;
-      padding: 12px;
-      margin-top: 12px;
-      border-radius: 8px;
+        background: #0f172a;
+        padding: 18px;
+        margin-top: 15px;
+        border-radius: 10px;
     }
 
-    .disabled {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin-top: 10px;
-      background: #475569;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: not-allowed;
+    .payment-section h3 {
+        color: #38bdf8;
+        margin-top: 0;
+    }
+
+    #paymentButton {
+        margin-top: 15px;
+    }
+
+    .preview-button {
+        width: 100%;
+        padding: 14px;
+        background: #0284c7;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
     }
 
     .instructions {
-      text-align: left;
-      background: #020617;
-      padding: 12px;
-      border-radius: 10px;
-      margin-top: 15px;
-      font-size: 13px;
+        text-align: left;
+        background: #020617;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+        font-size: 13px;
+        line-height: 1.7;
     }
-  </style>
+
+    .note {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-top: 15px;
+    }
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-  <h2>📊 Algorithmic Trading Course</h2>
+    <h2>📊 Algorithmic Trading Course</h2>
 
-  <button onclick="downloadPreview()">
-    📥 Free Preview
-  </button>
+    <p>
+        Technical Trading Using Python:
+        From Indicators to Automated Strategies
+    </p>
 
-  <div class="payment-section">
-    <h3>💳 Module 01 – ₹19</h3>
-    <form>
-      <script src="https://checkout.razorpay.com/v1/payment-button.js"
-        data-payment_button_id="pl_STyaVqf4FekVVX" async></script>
-    </form>
-  </div>
+    <button class="preview-button" onclick="downloadPreview()">
+        📥 Download Free Preview
+    </button>
 
-  <div class="payment-section">
-    <h3>💳 Module 02 – ₹19</h3>
-    <form>
-      <script src="https://checkout.razorpay.com/v1/payment-button.js"
-        data-payment_button_id="pl_U833HNyTh5tGMs" async></script>
-    </form>
-  </div>
+    <div class="payment-section">
 
-  <div class="payment-section">
-    <h3>💳 Module 03 – ₹19</h3>
-    <form>
-      <script src="https://checkout.razorpay.com/v1/payment-button.js"
-        data-payment_button_id="pl_U83BHoTjZP9FVB" async></script>
-    </form>
-  </div>
+        <h3>💳 Select Your Course</h3>
 
-  <button class="disabled" disabled>🔒 Module 04 – Coming Soon</button>
-  <button class="disabled" disabled>🔒 Module 05 – Coming Soon</button>
-  <button class="disabled" disabled>🔒 Module 06 – Coming Soon</button>
-  <button class="disabled" disabled>🔒 Module 07 – Coming Soon</button>
-  <button class="disabled" disabled>🔒 Module 08 – Coming Soon</button>
-  <button class="disabled" disabled>🔒 Module 09 – Coming Soon</button>
+        <select id="courseMenu" onchange="showPaymentButton()">
 
-  <div class="payment-section">
-    <h3>🚀 Full Course – ₹99</h3>
-    <form>
-      <script src="https://checkout.razorpay.com/v1/payment-button.js"
-        data-payment_button_id="pl_U83JOCebMl0o2p" async></script>
-    </form>
-  </div>
+            <option value="">-- Select a Module --</option>
 
-  <div class="instructions">
-    <b>📦 Download Instructions:</b><br><br>
-    💻 PC: Download ZIP → Extract<br><br>
-    📱 Android:<br>
-    1. Install ZArchiver<br>
-    2. Download ZIP<br>
-    3. Extract
-  </div>
+            <option value="module1">Module 01 – Introduction</option>
+            <option value="module2">Module 02 – Python Basics</option>
+            <option value="module3">Module 03 – Data Acquisition & Handling</option>
+            <option value="module4">Module 04 – Technical Indicators</option>
+            <option value="module5">Module 05 – Trading Strategies</option>
+            <option value="module6">Module 06 – Backtesting</option>
+            <option value="module7">Module 07 – Risk Management</option>
+            <option value="module8">Module 08 – Algorithmic Trading</option>
+            <option value="module9">Module 09 – Automated Trading</option>
+
+            <option value="fullcourse">
+                Complete Course – All 9 Modules
+            </option>
+
+        </select>
+
+        <div id="paymentDetails">
+            <p>Select a module to display its payment button.</p>
+        </div>
+
+        <div id="paymentButton"></div>
+
+    </div>
+
+    <div class="instructions">
+
+        <b>📦 Download Instructions</b>
+
+        <br><br>
+
+        💻 <b>PC:</b>
+        Download the ZIP file and extract it.
+
+        <br><br>
+
+        📱 <b>Android:</b>
+
+        <br>
+        1. Install ZArchiver.
+        <br>
+        2. Download the ZIP file.
+        <br>
+        3. Extract the ZIP file.
+        <br>
+        4. Open the course materials.
+
+    </div>
+
+    <div class="note">
+        Secure payment is processed through Razorpay.
+    </div>
 
 </div>
 
+
 <script>
-function downloadPreview() {
-  window.location.href =
-    "https://drive.google.com/uc?export=download&id=1Oxa3jFc4Fyoz6bZdFJtrjRYJoEonYN5y";
+
+/*
+   RAZORPAY PAYMENT BUTTON CONFIGURATION
+
+   Existing Payment Button IDs are entered below.
+
+   Replace the remaining placeholders when you
+   create the corresponding Razorpay Payment Buttons.
+*/
+
+const courses = {
+
+    module1: {
+        name: "Module 01 – Introduction",
+        price: "₹19",
+        paymentId: "pl_STyaVqf4FekVVX"
+    },
+
+    module2: {
+        name: "Module 02 – Python Basics",
+        price: "₹19",
+        paymentId: "pl_U833HNyTh5tGMs"
+    },
+
+    module3: {
+        name: "Module 03 – Data Acquisition & Handling",
+        price: "₹19",
+        paymentId: "pl_U83BHoTjZP9FVB"
+    },
+
+    module4: {
+        name: "Module 04 – Technical Indicators",
+        price: "Set price",
+        paymentId: "ADD_MODULE_04_BUTTON_ID"
+    },
+
+    module5: {
+        name: "Module 05 – Trading Strategies",
+        price: "Set price",
+        paymentId: "ADD_MODULE_05_BUTTON_ID"
+    },
+
+    module6: {
+        name: "Module 06 – Backtesting",
+        price: "Set price",
+        paymentId: "ADD_MODULE_06_BUTTON_ID"
+    },
+
+    module7: {
+        name: "Module 07 – Risk Management",
+        price: "Set price",
+        paymentId: "ADD_MODULE_07_BUTTON_ID"
+    },
+
+    module8: {
+        name: "Module 08 – Algorithmic Trading",
+        price: "Set price",
+        paymentId: "ADD_MODULE_08_BUTTON_ID"
+    },
+
+    module9: {
+        name: "Module 09 – Automated Trading",
+        price: "Set price",
+        paymentId: "ADD_MODULE_09_BUTTON_ID"
+    },
+
+    fullcourse: {
+        name: "Complete Course – All 9 Modules",
+        price: "₹99",
+        paymentId: "pl_U83JOCebMl0o2p"
+    }
+
+};
+
+
+/*
+   DISPLAY THE SELECTED COURSE PAYMENT BUTTON
+*/
+
+function showPaymentButton() {
+
+    const selectedCourse =
+        document.getElementById("courseMenu").value;
+
+    const details =
+        document.getElementById("paymentDetails");
+
+    const paymentArea =
+        document.getElementById("paymentButton");
+
+    // Clear the previous payment button
+    paymentArea.innerHTML = "";
+
+    if (selectedCourse === "") {
+
+        details.innerHTML =
+            "<p>Select a module to display its payment button.</p>";
+
+        return;
+    }
+
+    const course = courses[selectedCourse];
+
+    details.innerHTML =
+        "<h3>" + course.name + "</h3>" +
+        "<p>Course Price: <b>" + course.price + "</b></p>";
+
+    // Check whether a valid Payment Button ID is available
+    if (!course.paymentId ||
+        course.paymentId.startsWith("ADD_")) {
+
+        paymentArea.innerHTML =
+            "<p style='color:#fbbf24;'>" +
+            "Payment button is not yet configured for this module." +
+            "</p>";
+
+        return;
+    }
+
+    // Create a separate form for the selected Razorpay button
+    const form = document.createElement("form");
+
+    const script = document.createElement("script");
+
+    script.src =
+        "https://checkout.razorpay.com/v1/payment-button.js";
+
+    script.setAttribute(
+        "data-payment_button_id",
+        course.paymentId
+    );
+
+    script.async = true;
+
+    form.appendChild(script);
+
+    paymentArea.appendChild(form);
+
 }
+
+
+/*
+   FREE PREVIEW DOWNLOAD
+*/
+
+function downloadPreview() {
+
+    window.location.href =
+    "https://drive.google.com/uc?export=download&id=1Oxa3jFc4Fyoz6bZdFJtrjRYJoEonYN5y";
+
+}
+
 </script>
 
 </body>
 </html>
+
