@@ -64,8 +64,8 @@
   <!-- MODULE BUTTONS -->
   <button id="m1" class="active">💳 Module 01 – ₹19</button>
   <button id="m2" class="active">💳 Module 02 – ₹19</button>
-  <button id="m3" class="active">💳 Module 03 – ₹19</button>
-  
+
+  <button class="disabled">🔒 Module 03 – Coming Soon</button>
   <button class="disabled">🔒 Module 04 – Coming Soon</button>
   <button class="disabled">🔒 Module 05 – Coming Soon</button>
   <button class="disabled">🔒 Module 06 – Coming Soon</button>
@@ -86,25 +86,58 @@
     3. Extract
   </div>
 
+<!-- Module 01 -->
+<div class="payment-section">
+  <p>💳 Module 01 – ₹19</p>
+  <form>
+    <script
+      src="https://checkout.razorpay.com/v1/payment-button.js"
+      data-payment_button_id="pl_STyaVqf4FekVVX"
+      async>
+    </script>
+  </form>
 </div>
 
-	<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_STyaVqf4FekVVX" async> 
-	</script> 
-	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U833HNyTh5tGMs" async> 
-	</script> 
-	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U83BHoTjZP9FVB" async>
-	</script>
-	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U83JOCebMl0o2p" async>
-	</script>
-	<script>
-    // Razorpay hosted Payment Links: no API key is needed in this page.
-    const PAYMENT_KEY = "rzp_live_SUVyfrzGVUA4HD"
-	</script>
-<script>	
-	
+<!-- Module 02 -->
+<div class="payment-section">
+  <p>💳 Module 02 – ₹19</p>
+  <form>
+    <script
+      src="https://checkout.razorpay.com/v1/payment-button.js"
+      data-payment_button_id="pl_U833HNyTh5tGMs"
+      async>
+    </script>
+  </form>
+</div>
+
+	<!-- Module 03 -->
+	<div class="payment-section">
+	  <p>💳 Module 03 – ₹19</p>
+	  <form>
+		<script
+		  src="https://checkout.razorpay.com/v1/payment-button.js"
+		  data-payment_button_id="pl_U83BHoTjZP9FVB"
+		  async>
+		</script>
+	  </form>
+	</div>
+
+	<!-- Full Course -->
+	<div class="payment-section">
+	  <p>🚀 Full Course – ₹99</p>
+	  <form>
+		<script
+		  src="https://checkout.razorpay.com/v1/payment-button.js"
+		  data-payment_button_id="pl_U83JOCebMl0o2p"
+		  async>
+		</script>
+	  </form>
+	</div>
+
+</div>
+
+<script>
 function payAndDownload(name, amount, link) {
-	
   var options = {
     "key": "rzp_live_SUVyfrzGVUA4HD",
     "amount": 100,
