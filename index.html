@@ -1,15 +1,17 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Algorithmic Trading Course</title>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithmic Trading Course</title>
 
   <style>
     body {
       margin: 0;
       font-family: 'Segoe UI', sans-serif;
       background: #0f172a;
-      color: #ffffff;
+      color: white;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -27,20 +29,24 @@
 
     h2 { color: #38bdf8; }
 
-    button {
+    .payment-section {
+      background: #0f172a;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+    }
+
+    .disabled {
+      display: block;
       width: 100%;
       padding: 14px;
       margin-top: 10px;
-      font-size: 15px;
+      background: #475569;
+      color: white;
       border: none;
       border-radius: 8px;
-      cursor: pointer;
+      cursor: not-allowed;
     }
-
-    .active { background: #22c55e; }
-    .disabled { background: #475569; cursor: not-allowed; }
-
-    .full-course { background: #f59e0b; font-weight: bold; }
 
     .instructions {
       text-align: left;
@@ -59,24 +65,49 @@
 
   <h2>📊 Algorithmic Trading Course</h2>
 
-  <button onclick="downloadPreview()">📥 Free Preview</button>
+  <button onclick="downloadPreview()">
+    📥 Free Preview
+  </button>
 
-  <!-- MODULE BUTTONS -->
-  <button id="m1" class="active">💳 Module 01 – ₹19</button>
-  <button id="m2" class="active">💳 Module 02 – ₹19</button>
+  <div class="payment-section">
+    <h3>💳 Module 01 – ₹19</h3>
+    <form>
+      <script src="https://checkout.razorpay.com/v1/payment-button.js"
+        data-payment_button_id="pl_STyaVqf4FekVVX" async></script>
+    </form>
+  </div>
 
-  <button class="disabled">🔒 Module 03 – Coming Soon</button>
-  <button class="disabled">🔒 Module 04 – Coming Soon</button>
-  <button class="disabled">🔒 Module 05 – Coming Soon</button>
-  <button class="disabled">🔒 Module 06 – Coming Soon</button>
-  <button class="disabled">🔒 Module 07 – Coming Soon</button>
-  <button class="disabled">🔒 Module 08 – Coming Soon</button>
-  <button class="disabled">🔒 Module 09 – Coming Soon</button>
+  <div class="payment-section">
+    <h3>💳 Module 02 – ₹19</h3>
+    <form>
+      <script src="https://checkout.razorpay.com/v1/payment-button.js"
+        data-payment_button_id="pl_U833HNyTh5tGMs" async></script>
+    </form>
+  </div>
 
-  <!-- FULL COURSE -->
-  <button id="full" class="full-course">🚀 Full Course – ₹99</button>
+  <div class="payment-section">
+    <h3>💳 Module 03 – ₹19</h3>
+    <form>
+      <script src="https://checkout.razorpay.com/v1/payment-button.js"
+        data-payment_button_id="pl_U83BHoTjZP9FVB" async></script>
+    </form>
+  </div>
 
-  <!-- Instructions -->
+  <button class="disabled" disabled>🔒 Module 04 – Coming Soon</button>
+  <button class="disabled" disabled>🔒 Module 05 – Coming Soon</button>
+  <button class="disabled" disabled>🔒 Module 06 – Coming Soon</button>
+  <button class="disabled" disabled>🔒 Module 07 – Coming Soon</button>
+  <button class="disabled" disabled>🔒 Module 08 – Coming Soon</button>
+  <button class="disabled" disabled>🔒 Module 09 – Coming Soon</button>
+
+  <div class="payment-section">
+    <h3>🚀 Full Course – ₹99</h3>
+    <form>
+      <script src="https://checkout.razorpay.com/v1/payment-button.js"
+        data-payment_button_id="pl_U83JOCebMl0o2p" async></script>
+    </form>
+  </div>
+
   <div class="instructions">
     <b>📦 Download Instructions:</b><br><br>
     💻 PC: Download ZIP → Extract<br><br>
@@ -86,98 +117,13 @@
     3. Extract
   </div>
 
-<!-- Module 01 -->
-<div class="payment-section">
-  <p>💳 Module 01 – ₹19</p>
-  <form>
-    <script
-      src="https://checkout.razorpay.com/v1/payment-button.js"
-      data-payment_button_id="pl_STyaVqf4FekVVX"
-      async>
-    </script>
-  </form>
-</div>
-
-<!-- Module 02 -->
-<div class="payment-section">
-  <p>💳 Module 02 – ₹19</p>
-  <form>
-    <script
-      src="https://checkout.razorpay.com/v1/payment-button.js"
-      data-payment_button_id="pl_U833HNyTh5tGMs"
-      async>
-    </script>
-  </form>
-</div>
-
-	<!-- Module 03 -->
-	<div class="payment-section">
-	  <p>💳 Module 03 – ₹19</p>
-	  <form>
-		<script
-		  src="https://checkout.razorpay.com/v1/payment-button.js"
-		  data-payment_button_id="pl_U83BHoTjZP9FVB"
-		  async>
-		</script>
-	  </form>
-	</div>
-
-	<!-- Full Course -->
-	<div class="payment-section">
-	  <p>🚀 Full Course – ₹99</p>
-	  <form>
-		<script
-		  src="https://checkout.razorpay.com/v1/payment-button.js"
-		  data-payment_button_id="pl_U83JOCebMl0o2p"
-		  async>
-		</script>
-	  </form>
-	</div>
-
 </div>
 
 <script>
-function payAndDownload(name, amount, link) {
-  var options = {
-    "key": "rzp_live_SUVyfrzGVUA4HD",
-    "amount": 100,
-    "currency": "INR",
-    "name": "Algorithmic Trading Course",
-    "description": "Course Payment",
-    "method": { "upi": true },
-
-    "handler": function () {
-      alert("✅ Payment Successful: " + name);
-      window.location.href = link;
-    }
-  };
-
-  var rzp = new Razorpay(options);
-  rzp.open();
+function downloadPreview() {
+  window.location.href =
+    "https://drive.google.com/uc?export=download&id=1Oxa3jFc4Fyoz6bZdFJtrjRYJoEonYN5y";
 }
-
-// MODULE LINKS
-document.getElementById("m1").onclick = function(){
-  payAndDownload("Module 01", 1900,
-  "https://drive.google.com/uc?export=download&id=1afsYuO_WwhlEPS0hgFWzbK6jUoCAMHQV");
-};
-
-document.getElementById("m2").onclick = function(){
-  payAndDownload("Module 02", 1900,
-  "https://drive.google.com/uc?export=download&id=1QfrlokWKhWfLoNcj48h4PsbrvjYAkguZ");
-};
-
-// FULL COURSE
-document.getElementById("full").onclick = function(){
-  payAndDownload("Full Course", 9900,
-  "https://drive.google.com/uc?export=download&id=FULLCOURSE_ID");
-};
-
-// PREVIEW
-function downloadPreview(){
-  window.location.href = "https://drive.google.com/uc?export=download&id=1Oxa3jFc4Fyoz6bZdFJtrjRYJoEonYN5y";
-}
-
 </script>
 
 </body>
