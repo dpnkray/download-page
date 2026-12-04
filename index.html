@@ -64,8 +64,8 @@
   <!-- MODULE BUTTONS -->
   <button id="m1" class="active">💳 Module 01 – ₹19</button>
   <button id="m2" class="active">💳 Module 02 – ₹19</button>
-
-  <button class="disabled">🔒 Module 03 – Coming Soon</button>
+  <button id="m3" class="active">💳 Module 03 – ₹19</button>
+  
   <button class="disabled">🔒 Module 04 – Coming Soon</button>
   <button class="disabled">🔒 Module 05 – Coming Soon</button>
   <button class="disabled">🔒 Module 06 – Coming Soon</button>
@@ -93,26 +93,18 @@
 <form>
 	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_STyaVqf4FekVVX" async> 
 	</script> 
-</form>
-<form>
 	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U833HNyTh5tGMs" async> 
 	</script> 
-</form>
-
-<form>
 	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U83BHoTjZP9FVB" async>
 	</script>
-</form>
-
-<form>
 	<script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U83JOCebMl0o2p" async>
 	</script>
-</form>
-<script>
+	<script>
     // Razorpay hosted Payment Links: no API key is needed in this page.
     const PAYMENT_KEY = "rzp_live_SUVyfrzGVUA4HD"
-</script>
-
+	</script>
+</form>
+	
 function payAndDownload(name, amount, link) {
   var options = {
     "key": "rzp_live_SUVyfrzGVUA4HD",
