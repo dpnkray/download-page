@@ -58,7 +58,8 @@
 
     <button type="button" id="m1" class="active">💳 Module 01 – ₹19</button>
     <button type="button" id="m2" class="active">💳 Module 02 – ₹19</button>
-    <button type="button" id="m3" class="active">🔒 Module 03 – ₹19</button>
+	<button type="button" id="m3" class="active">💳 Module 03 – ₹19</button>
+   
 	  
     <button type="button" class="disabled" disabled>🔒 Module 04 – Coming Soon</button>
     <button type="button" class="disabled" disabled>🔒 Module 05 – Coming Soon</button>
@@ -165,7 +166,7 @@
     });
 	
 	document.getElementById("m3").addEventListener("click", function () {
-      payAndDownload("Module 02", 19, DOWNLOADS.module3, this);
+      payAndDownload("Module 03", 19, DOWNLOADS.module3, this);
     });
 
     document.getElementById("full").addEventListener("click", function () {
